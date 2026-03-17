@@ -1,0 +1,29 @@
+package BTTH.observer;
+
+import java.util.*;
+
+public class TemperatureSensor implements Subject {
+
+    private List<Observer> observers = new ArrayList<>();
+
+    private int temperature;
+
+    public void attach(Observer o){
+        observers.add(o);
+    }
+
+    public void setTemperature(int t){
+        temperature = t;
+        System.out.println("Cảm biến: Nhiệt độ = " + temperature);
+        notifyObservers();
+    }
+
+    public void notifyObservers(){
+
+        for(Observer o : observers){
+            o.update(temperature);
+        }
+
+    }
+
+}
